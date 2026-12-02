@@ -6,7 +6,7 @@ import { API_URL } from "../constants";
 
 export default function Auteur() {
   const { id } = useParams();
-  const { favoris, toggleFavori } = useOutletContext();
+  const { favoris, basculerFavori } = useOutletContext();
 
   const [auteur, setAuteur] = useState(null);
   const [articles, setArticles] = useState([]);
@@ -37,7 +37,7 @@ export default function Auteur() {
         }
       })
       .finally(() => {
-        setChargement(false);
+        if (!controller.signal.aborted) setChargement(false);
       });
 
     return () => controller.abort();
@@ -57,7 +57,7 @@ export default function Auteur() {
             <ListeArticles
               articles={articles}
               favoris={favoris}
-              onToggleFavori={toggleFavori}
+              onBasculer={basculerFavori}
             />
           </>
         )}

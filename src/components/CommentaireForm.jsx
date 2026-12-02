@@ -32,6 +32,7 @@ export default function CommentaireForm({ onAjout }) {
         onChange={(e) => setMessage(e.target.value)}
       />
       <button type="submit">Envoyer</button>
+      {erreur && <p role="alert">{erreur}</p>}
     </form>
   );
 }

@@ -7,7 +7,7 @@ import { API_URL } from "../constants";
 
 export default function Article() {
   const { id } = useParams();
-  const { favoris, toggleFavori } = useOutletContext();
+  const { favoris, basculerFavori} = useOutletContext();
 
   const [article, setArticle] = useState(null);
   const [commentaires, setCommentaires] = useState([]);
@@ -35,7 +35,9 @@ export default function Article() {
       .catch((err) => {
         if (err.name !== "AbortError") setErreur(err.message);
       })
-      .finally(() => setChargement(false));
+      .finally(() => {
+        if(!controller.signal.aborted) setChargement(false);
+      } );
 
     return () => controller.abort();
   }, [id]);
@@ -43,8 +45,8 @@ export default function Article() {
   function ajouterCommentaire({ nom, message }) {
     const nouveau = {
       id: crypto.randomUUID(),
-      nom,
-      message,
+      name: nom,
+      body: message,
     };
     setCommentaires((prec) => [nouveau, ...prec]);
   }
@@ -62,7 +64,7 @@ export default function Article() {
             <p>{article.body}</p>
             <button
               type="button"
-              onClick={() => toggleFavori(article)}
+              onClick={() => basculerFavori(article)}
             >
               {estFavori ? "★ Retirer des favoris" : "☆ Ajouter aux favoris"}
             </button>
